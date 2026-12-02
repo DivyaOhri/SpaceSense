@@ -1,0 +1,145 @@
+{
+  "plan_id": 13871,
+  "rooms": [
+    {
+      "id": 0,
+      "name": "living_0",
+      "type": "living",
+      "bbox": [
+        62.65,
+        54.28,
+        193.35,
+        108.18
+      ],
+      "area": 11517.9
+    },
+    {
+      "id": 1,
+      "name": "kitchen_0",
+      "type": "kitchen",
+      "bbox": [
+        142.15,
+        138.29,
+        50.24,
+        63.43
+      ],
+      "area": 3149.05
+    },
+    {
+      "id": 2,
+      "name": "bedroom_0",
+      "type": "bedroom",
+      "bbox": [
+        62.65,
+        138.29,
+        76.42,
+        63.43
+      ],
+      "area": 4847.25
+    },
+    {
+      "id": 3,
+      "name": "bedroom_1",
+      "type": "bedroom",
+      "bbox": [
+        0.0,
+        115.49,
+        60.25,
+        77.0
+      ],
+      "area": 4639.35
+    },
+    {
+      "id": 4,
+      "name": "bathroom_0",
+      "type": "bathroom",
+      "bbox": [
+        0.0,
+        87.77,
+        51.3,
+        25.32
+      ],
+      "area": 1298.91
+    },
+    {
+      "id": 5,
+      "name": "bathroom_1",
+      "type": "bathroom",
+      "bbox": [
+        53.7,
+        87.77,
+        51.01,
+        25.32
+      ],
+      "area": 1291.6
+    },
+    {
+      "id": 6,
+      "name": "front_door_0",
+      "type": "front_door",
+      "bbox": [
+        255.32,
+        54.96,
+        3.75,
+        19.06
+      ],
+      "area": 71.52
+    }
+  ],
+  "adjacency": [
+    [
+      0,
+      1,
+      "via_door"
+    ],
+    [
+      0,
+      2,
+      "via_door"
+    ],
+    [
+      0,
+      5,
+      "via_door"
+    ],
+    [
+      0,
+      3,
+      "via_door"
+    ],
+    [
+      0,
+      6,
+      "direct"
+    ],
+    [
+      1,
+      2,
+      "adjacency"
+    ],
+    [
+      2,
+      3,
+      "adjacency"
+    ],
+    [
+      3,
+      4,
+      "via_door"
+    ],
+    [
+      3,
+      5,
+      "adjacency"
+    ],
+    [
+      4,
+      5,
+      "adjacency"
+    ]
+  ],
+  "plot_bounds": {
+    "width": 259.08,
+    "height": 147.44
+  }
+}

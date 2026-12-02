@@ -1,0 +1,150 @@
+{
+  "plan_id": 10226,
+  "rooms": [
+    {
+      "id": 0,
+      "name": "living_0",
+      "type": "living",
+      "bbox": [
+        0.0,
+        0.4,
+        209.5,
+        147.51
+      ],
+      "area": 19367.95
+    },
+    {
+      "id": 1,
+      "name": "kitchen_0",
+      "type": "kitchen",
+      "bbox": [
+        115.04,
+        3.21,
+        94.46,
+        73.75
+      ],
+      "area": 6775.32
+    },
+    {
+      "id": 2,
+      "name": "bedroom_0",
+      "type": "bedroom",
+      "bbox": [
+        150.98,
+        115.84,
+        105.02,
+        119.98
+      ],
+      "area": 11830.15
+    },
+    {
+      "id": 3,
+      "name": "bedroom_1",
+      "type": "bedroom",
+      "bbox": [
+        45.43,
+        149.78,
+        103.15,
+        105.82
+      ],
+      "area": 10915.19
+    },
+    {
+      "id": 4,
+      "name": "bathroom_0",
+      "type": "bathroom",
+      "bbox": [
+        150.98,
+        77.9,
+        59.59,
+        35.54
+      ],
+      "area": 2103.33
+    },
+    {
+      "id": 5,
+      "name": "bathroom_1",
+      "type": "bathroom",
+      "bbox": [
+        211.63,
+        67.21,
+        44.37,
+        62.8
+      ],
+      "area": 2773.22
+    },
+    {
+      "id": 6,
+      "name": "front_door_0",
+      "type": "front_door",
+      "bbox": [
+        2.81,
+        -3.21,
+        32.87,
+        4.81
+      ],
+      "area": 158.1
+    }
+  ],
+  "adjacency": [
+    [
+      0,
+      4,
+      "via_door"
+    ],
+    [
+      0,
+      2,
+      "via_door"
+    ],
+    [
+      0,
+      3,
+      "via_door"
+    ],
+    [
+      0,
+      1,
+      "via_door"
+    ],
+    [
+      0,
+      6,
+      "direct"
+    ],
+    [
+      0,
+      5,
+      "adjacency"
+    ],
+    [
+      1,
+      4,
+      "adjacency"
+    ],
+    [
+      2,
+      5,
+      "via_door"
+    ],
+    [
+      2,
+      3,
+      "adjacency"
+    ],
+    [
+      2,
+      4,
+      "adjacency"
+    ],
+    [
+      4,
+      5,
+      "adjacency"
+    ]
+  ],
+  "plot_bounds": {
+    "width": 256.0,
+    "height": 258.81
+  }
+}

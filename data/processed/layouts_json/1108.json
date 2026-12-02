@@ -1,0 +1,272 @@
+{
+  "plan_id": 1108,
+  "rooms": [
+    {
+      "id": 0,
+      "name": "living_0",
+      "type": "living",
+      "bbox": [
+        0.0,
+        6.58,
+        190.52,
+        165.61
+      ],
+      "area": 12439.02
+    },
+    {
+      "id": 1,
+      "name": "kitchen_0",
+      "type": "kitchen",
+      "bbox": [
+        50.42,
+        83.69,
+        40.93,
+        58.61
+      ],
+      "area": 2229.29
+    },
+    {
+      "id": 2,
+      "name": "bedroom_0",
+      "type": "bedroom",
+      "bbox": [
+        173.31,
+        145.02,
+        82.69,
+        70.95
+      ],
+      "area": 5866.65
+    },
+    {
+      "id": 3,
+      "name": "bedroom_1",
+      "type": "bedroom",
+      "bbox": [
+        193.24,
+        74.56,
+        62.76,
+        67.74
+      ],
+      "area": 4251.74
+    },
+    {
+      "id": 4,
+      "name": "bedroom_2",
+      "type": "bedroom",
+      "bbox": [
+        120.28,
+        145.02,
+        50.31,
+        73.79
+      ],
+      "area": 3712.3
+    },
+    {
+      "id": 5,
+      "name": "bathroom_0",
+      "type": "bathroom",
+      "bbox": [
+        151.6,
+        83.1,
+        38.92,
+        36.07
+      ],
+      "area": 1403.85
+    },
+    {
+      "id": 6,
+      "name": "bathroom_1",
+      "type": "bathroom",
+      "bbox": [
+        90.75,
+        174.91,
+        26.82,
+        43.9
+      ],
+      "area": 1177.37
+    },
+    {
+      "id": 7,
+      "name": "bathroom_2",
+      "type": "bathroom",
+      "bbox": [
+        173.31,
+        215.37,
+        82.69,
+        34.05
+      ],
+      "area": 2533.63
+    },
+    {
+      "id": 8,
+      "name": "balcony_0",
+      "type": "balcony",
+      "bbox": [
+        259.32,
+        91.52,
+        24.91,
+        139.86
+      ],
+      "area": 3483.99
+    },
+    {
+      "id": 9,
+      "name": "balcony_1",
+      "type": "balcony",
+      "bbox": [
+        120.53,
+        222.13,
+        49.47,
+        30.6
+      ],
+      "area": 1495.8
+    },
+    {
+      "id": 10,
+      "name": "balcony_2",
+      "type": "balcony",
+      "bbox": [
+        120.88,
+        10.03,
+        27.4,
+        56.94
+      ],
+      "area": 1560.26
+    },
+    {
+      "id": 11,
+      "name": "storage_0",
+      "type": "storage",
+      "bbox": [
+        90.75,
+        141.1,
+        26.82,
+        31.09
+      ],
+      "area": 833.78
+    },
+    {
+      "id": 12,
+      "name": "front_door_0",
+      "type": "front_door",
+      "bbox": [
+        -3.32,
+        57.0,
+        3.91,
+        17.79
+      ],
+      "area": 69.65
+    }
+  ],
+  "adjacency": [
+    [
+      0,
+      2,
+      "via_door"
+    ],
+    [
+      0,
+      3,
+      "via_door"
+    ],
+    [
+      0,
+      5,
+      "via_door"
+    ],
+    [
+      0,
+      4,
+      "via_door"
+    ],
+    [
+      0,
+      10,
+      "via_door"
+    ],
+    [
+      0,
+      1,
+      "via_door"
+    ],
+    [
+      0,
+      12,
+      "direct"
+    ],
+    [
+      0,
+      11,
+      "adjacency"
+    ],
+    [
+      0,
+      6,
+      "adjacency"
+    ],
+    [
+      2,
+      7,
+      "via_door"
+    ],
+    [
+      2,
+      8,
+      "via_window"
+    ],
+    [
+      2,
+      3,
+      "adjacency"
+    ],
+    [
+      2,
+      4,
+      "adjacency"
+    ],
+    [
+      3,
+      8,
+      "via_door"
+    ],
+    [
+      3,
+      5,
+      "adjacency"
+    ],
+    [
+      4,
+      6,
+      "via_door"
+    ],
+    [
+      4,
+      9,
+      "via_door"
+    ],
+    [
+      4,
+      11,
+      "adjacency"
+    ],
+    [
+      6,
+      11,
+      "adjacency"
+    ],
+    [
+      7,
+      8,
+      "via_window"
+    ],
+    [
+      7,
+      9,
+      "via_window"
+    ]
+  ],
+  "plot_bounds": {
+    "width": 287.54,
+    "height": 246.15
+  }
+}

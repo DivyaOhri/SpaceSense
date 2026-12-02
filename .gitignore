@@ -1,0 +1,7 @@
+﻿venv/
+data/raw/
+data/processed/chroma_db/
+external/ResPlan/ResPlan.pkl
+__pycache__/
+*.pyc
+outputs/*.json

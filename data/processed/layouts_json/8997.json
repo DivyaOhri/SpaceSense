@@ -1,0 +1,179 @@
+{
+  "plan_id": 8997,
+  "rooms": [
+    {
+      "id": 0,
+      "name": "living_0",
+      "type": "living",
+      "bbox": [
+        25.75,
+        57.3,
+        166.83,
+        125.07
+      ],
+      "area": 9608.43
+    },
+    {
+      "id": 1,
+      "name": "kitchen_0",
+      "type": "kitchen",
+      "bbox": [
+        114.5,
+        116.44,
+        47.0,
+        49.29
+      ],
+      "area": 2225.92
+    },
+    {
+      "id": 2,
+      "name": "bedroom_0",
+      "type": "bedroom",
+      "bbox": [
+        194.98,
+        57.3,
+        61.02,
+        59.14
+      ],
+      "area": 3329.18
+    },
+    {
+      "id": 3,
+      "name": "bedroom_1",
+      "type": "bedroom",
+      "bbox": [
+        163.89,
+        118.84,
+        92.11,
+        79.86
+      ],
+      "area": 4909.54
+    },
+    {
+      "id": 4,
+      "name": "bedroom_2",
+      "type": "bedroom",
+      "bbox": [
+        -0.0,
+        110.99,
+        51.6,
+        71.38
+      ],
+      "area": 3683.79
+    },
+    {
+      "id": 5,
+      "name": "bathroom_0",
+      "type": "bathroom",
+      "bbox": [
+        113.97,
+        57.3,
+        23.66,
+        39.05
+      ],
+      "area": 923.87
+    },
+    {
+      "id": 6,
+      "name": "bathroom_1",
+      "type": "bathroom",
+      "bbox": [
+        9.73,
+        85.87,
+        41.87,
+        22.72
+      ],
+      "area": 951.29
+    },
+    {
+      "id": 7,
+      "name": "bathroom_2",
+      "type": "bathroom",
+      "bbox": [
+        163.89,
+        137.68,
+        28.68,
+        39.05
+      ],
+      "area": 1120.02
+    },
+    {
+      "id": 8,
+      "name": "front_door_0",
+      "type": "front_door",
+      "bbox": [
+        22.82,
+        63.48,
+        3.45,
+        16.95
+      ],
+      "area": 58.56
+    }
+  ],
+  "adjacency": [
+    [
+      0,
+      2,
+      "via_door"
+    ],
+    [
+      0,
+      3,
+      "via_door"
+    ],
+    [
+      0,
+      5,
+      "via_door"
+    ],
+    [
+      0,
+      4,
+      "via_door"
+    ],
+    [
+      0,
+      8,
+      "direct"
+    ],
+    [
+      0,
+      1,
+      "adjacency"
+    ],
+    [
+      0,
+      6,
+      "adjacency"
+    ],
+    [
+      1,
+      3,
+      "adjacency"
+    ],
+    [
+      1,
+      7,
+      "adjacency"
+    ],
+    [
+      2,
+      3,
+      "adjacency"
+    ],
+    [
+      3,
+      7,
+      "via_door"
+    ],
+    [
+      4,
+      6,
+      "via_door"
+    ]
+  ],
+  "plot_bounds": {
+    "width": 256.0,
+    "height": 141.4
+  }
+}

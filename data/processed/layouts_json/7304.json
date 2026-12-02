@@ -1,0 +1,123 @@
+{
+  "plan_id": 7304,
+  "rooms": [
+    {
+      "id": 0,
+      "name": "living_0",
+      "type": "living",
+      "bbox": [
+        0.0,
+        44.72,
+        167.15,
+        154.83
+      ],
+      "area": 17462.8
+    },
+    {
+      "id": 1,
+      "name": "kitchen_0",
+      "type": "kitchen",
+      "bbox": [
+        102.4,
+        147.2,
+        64.75,
+        64.08
+      ],
+      "area": 4142.89
+    },
+    {
+      "id": 2,
+      "name": "bedroom_0",
+      "type": "bedroom",
+      "bbox": [
+        169.79,
+        94.57,
+        86.21,
+        116.71
+      ],
+      "area": 9888.59
+    },
+    {
+      "id": 3,
+      "name": "bathroom_0",
+      "type": "bathroom",
+      "bbox": [
+        93.25,
+        44.72,
+        40.47,
+        63.05
+      ],
+      "area": 2551.34
+    },
+    {
+      "id": 4,
+      "name": "bathroom_1",
+      "type": "bathroom",
+      "bbox": [
+        136.36,
+        71.11,
+        40.76,
+        36.66
+      ],
+      "area": 1494.09
+    },
+    {
+      "id": 5,
+      "name": "front_door_0",
+      "type": "front_door",
+      "bbox": [
+        1.32,
+        40.76,
+        36.07,
+        5.28
+      ],
+      "area": 190.38
+    }
+  ],
+  "adjacency": [
+    [
+      0,
+      2,
+      "via_door"
+    ],
+    [
+      0,
+      3,
+      "via_door"
+    ],
+    [
+      0,
+      5,
+      "direct"
+    ],
+    [
+      0,
+      1,
+      "adjacency"
+    ],
+    [
+      0,
+      4,
+      "adjacency"
+    ],
+    [
+      1,
+      2,
+      "adjacency"
+    ],
+    [
+      2,
+      4,
+      "via_door"
+    ],
+    [
+      3,
+      4,
+      "adjacency"
+    ]
+  ],
+  "plot_bounds": {
+    "width": 256.0,
+    "height": 170.52
+  }
+}

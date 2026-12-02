@@ -1,0 +1,142 @@
+{
+  "plan_id": 469,
+  "rooms": [
+    {
+      "id": 0,
+      "name": "living_0",
+      "type": "living",
+      "bbox": [
+        -0.0,
+        0.25,
+        256.0,
+        174.48
+      ],
+      "area": 26080.46
+    },
+    {
+      "id": 1,
+      "name": "kitchen_0",
+      "type": "kitchen",
+      "bbox": [
+        -0.0,
+        1.24,
+        74.07,
+        71.08
+      ],
+      "area": 5060.79
+    },
+    {
+      "id": 2,
+      "name": "bedroom_0",
+      "type": "bedroom",
+      "bbox": [
+        154.1,
+        147.39,
+        101.9,
+        90.47
+      ],
+      "area": 9219.15
+    },
+    {
+      "id": 3,
+      "name": "bedroom_1",
+      "type": "bedroom",
+      "bbox": [
+        0.0,
+        147.39,
+        106.38,
+        108.37
+      ],
+      "area": 11527.52
+    },
+    {
+      "id": 4,
+      "name": "bathroom_0",
+      "type": "bathroom",
+      "bbox": [
+        79.04,
+        24.61,
+        67.11,
+        43.74
+      ],
+      "area": 2935.5
+    },
+    {
+      "id": 5,
+      "name": "bathroom_1",
+      "type": "bathroom",
+      "bbox": [
+        110.35,
+        178.7,
+        39.77,
+        59.15
+      ],
+      "area": 2352.35
+    },
+    {
+      "id": 6,
+      "name": "balcony_0",
+      "type": "balcony",
+      "bbox": [
+        -43.74,
+        148.38,
+        38.77,
+        106.38
+      ],
+      "area": 4124.52
+    },
+    {
+      "id": 7,
+      "name": "front_door_0",
+      "type": "front_door",
+      "bbox": [
+        255.01,
+        4.72,
+        5.97,
+        26.35
+      ],
+      "area": 157.15
+    }
+  ],
+  "adjacency": [
+    [
+      0,
+      2,
+      "via_door"
+    ],
+    [
+      0,
+      4,
+      "via_door"
+    ],
+    [
+      0,
+      3,
+      "via_door"
+    ],
+    [
+      0,
+      1,
+      "via_door"
+    ],
+    [
+      0,
+      7,
+      "direct"
+    ],
+    [
+      3,
+      5,
+      "via_door"
+    ],
+    [
+      3,
+      6,
+      "via_door"
+    ]
+  ],
+  "plot_bounds": {
+    "width": 304.71,
+    "height": 255.5
+  }
+}
