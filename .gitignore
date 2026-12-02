@@ -5,3 +5,6 @@ external/ResPlan/ResPlan.pkl
 __pycache__/
 *.pyc
 outputs/*.json
+
+data/processed/layouts_json/
+data/processed/layouts_text/
