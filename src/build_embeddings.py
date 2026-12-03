@@ -1,10 +1,11 @@
 """
 build_embeddings.py
 
-Embeds each text description (from build_text_descriptions.py) using a
-sentence-transformer model, and stores vectors + metadata in ChromaDB.
+Embeds each text description with a sentence-transformer and stores vectors +
+metadata in ChromaDB. Metadata now includes room counts (n_bedroom, n_bathroom,
+n_balcony, n_garden, n_kitchen, n_rooms) so retrieval can filter on them.
 
-Usage:
+Usage (re-run after pulling this version):
     python src/build_embeddings.py
 """
 import json
@@ -13,9 +14,12 @@ from pathlib import Path
 import chromadb
 from sentence_transformers import SentenceTransformer
 
-TEXT_DIR = Path("data/processed/layouts_text")
-JSON_DIR = Path("data/processed/layouts_json")
-DB_DIR = "data/processed/chroma_db"
+from constraints import room_counts
+
+ROOT = Path(__file__).resolve().parent.parent
+TEXT_DIR = ROOT / "data" / "processed" / "layouts_text"
+JSON_DIR = ROOT / "data" / "processed" / "layouts_json"
+DB_DIR = str(ROOT / "data" / "processed" / "chroma_db")
 MODEL_NAME = "all-MiniLM-L6-v2"
 
 
@@ -24,23 +28,29 @@ def main():
     model = SentenceTransformer(MODEL_NAME)
 
     client = chromadb.PersistentClient(path=DB_DIR)
-    # Reset the collection each run so re-running this script doesn't duplicate entries
     try:
         client.delete_collection("floorplans")
     except Exception:
         pass
     collection = client.create_collection("floorplans")
 
-    text_files = list(TEXT_DIR.glob("*.txt"))
+    text_files = sorted(TEXT_DIR.glob("*.txt"))
     print(f"Embedding {len(text_files)} plans ...")
 
     ids, docs, metadatas = [], [], []
     for tf in text_files:
         plan_id = tf.stem
-        text = tf.read_text()
         json_path = JSON_DIR / f"{plan_id}.json"
-        metadatas.append({"plan_id": plan_id, "json_path": str(json_path)})
-        docs.append(text)
+        layout = json.loads(json_path.read_text())
+        c = room_counts(layout)
+        metadatas.append({
+            "plan_id": plan_id,
+            "json_path": f"data/processed/layouts_json/{plan_id}.json",
+            "n_rooms": len(layout["rooms"]),
+            "n_bedroom": c["bedroom"], "n_bathroom": c["bathroom"],
+            "n_kitchen": c["kitchen"], "n_balcony": c["balcony"], "n_garden": c["garden"],
+        })
+        docs.append(tf.read_text())
         ids.append(plan_id)
 
     embeddings = model.encode(docs, show_progress_bar=True).tolist()

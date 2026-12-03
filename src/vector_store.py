@@ -1,13 +1,15 @@
 """
 vector_store.py
 
-Shared helper for connecting to the ChromaDB collection built by
-build_embeddings.py. Import get_collection() from retrieval.py and generate.py
-instead of duplicating connection logic.
+Shared helper for connecting to the ChromaDB collection built by build_embeddings.py.
+The path is absolute, so it works from any working directory.
 """
+from pathlib import Path
+
 import chromadb
 
-DB_DIR = "data/processed/chroma_db"
+ROOT = Path(__file__).resolve().parent.parent
+DB_DIR = str(ROOT / "data" / "processed" / "chroma_db")
 COLLECTION_NAME = "floorplans"
 
 
