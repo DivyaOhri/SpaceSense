@@ -5,22 +5,23 @@ Given user constraints + retrieved reference layouts, prompts an LLM to
 produce a new layout in our JSON schema, with a reprompt-on-failure loop.
 
 Usage:
-    python src/generate.py --query "3 bedroom plan, kitchen near entrance"
+    python src/generate.py --query "3 bedroom plan, kitchen near entrance" --k 3
 """
 import argparse
 import json
+import os
 import re
+import sys
+from pathlib import Path
+
+from dotenv import load_dotenv
+from openai import OpenAI
+
+load_dotenv(Path(__file__).resolve().parent.parent / ".env")  # project root
 
 from retrieval import retrieve
 from validate import validate_layout
 
-import os
-from openai import OpenAI
-
-client = OpenAI(
-    api_key=os.environ["GROQ_API_KEY"],
-    base_url="https://api.groq.com/openai/v1",
-)
 MAX_RETRIES = 3
 
 PROMPT_TEMPLATE = """You are a floor plan designer. Given the constraints and
@@ -43,6 +44,13 @@ Respond with ONLY the JSON object, no markdown fences, no other text.
 """
 
 
+def get_client() -> OpenAI:
+    key = os.environ.get("GROQ_API_KEY")
+    if not key:
+        sys.exit("GROQ_API_KEY is not set. Add it to .env in the project root.")
+    return OpenAI(api_key=key, base_url="https://api.groq.com/openai/v1")
+
+
 def build_prompt(query: str, references: list) -> str:
     ref_text = "\n".join(json.dumps(r["layout"]) for r in references)
     return PROMPT_TEMPLATE.format(query=query, references=ref_text)
@@ -55,17 +63,18 @@ def extract_json(text: str) -> dict:
 
 
 def generate_layout(query: str, k: int = 3):
+    client = get_client()
     references = retrieve(query, k)
     prompt = build_prompt(query, references)
 
     for attempt in range(1, MAX_RETRIES + 1):
-        print(f"Attempt {attempt}/{MAX_RETRIES} ...")
+        print(f"Attempt {attempt}/{MAX_RETRIES} ...", flush=True)
         response = client.chat.completions.create(
             model="openai/gpt-oss-120b",
-            max_tokens=2000,
+            max_tokens=4000,  # reasoning tokens count toward this limit
             messages=[{"role": "user", "content": prompt}],
         )
-        raw_text = response.choices[0].message.content
+        raw_text = response.choices[0].message.content or ""
 
         try:
             layout = extract_json(raw_text)
@@ -89,11 +98,13 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--query", required=True)
     parser.add_argument("--out", default="outputs/generated.json")
+    parser.add_argument("--k", type=int, default=3)
     args = parser.parse_args()
 
-    layout = generate_layout(args.query)
+    layout = generate_layout(args.query, args.k)
     print(json.dumps(layout, indent=2))
 
+    Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     with open(args.out, "w") as f:
         json.dump(layout, f, indent=2)
     print(f"\nSaved to {args.out}")

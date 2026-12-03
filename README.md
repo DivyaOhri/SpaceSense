@@ -1,21 +1,33 @@
 # SpaceSense — GenAI Floor Plan Generator
 
-LLM-guided floor plan generation with vector-DB retrieval, built on the ResPlan dataset.
+LLM-guided floor plan generation with vector-DB retrieval, built on the
+ResPlan dataset, for CSU2217 (Generative AI with Vector Databases).
 
 ## Setup
     python -m venv venv
-    source venv/bin/activate        # or venv\Scripts\activate on Windows
+    venv\Scripts\Activate.ps1
     pip install -r requirements.txt
 
+## API Key
+Uses Groq (not Anthropic/OpenAI) for generation. Set per terminal session:
+    $env:GROQ_API_KEY = "your-key-here"
+
 ## Data
-Download ResPlan.zip from https://github.com/m-agour/ResPlan, unzip it,
-and place `ResPlan.pkl` in `data/raw/`. Clone the ResPlan repo itself into
-`external/ResPlan/` (needed for `resplan_utils.py`).
+ResPlan dataset already processed: 500 sample plans in
+data/processed/layouts_json/ and layouts_text/, embedded in
+data/processed/chroma_db/. To regenerate from scratch, clone
+https://github.com/m-agour/ResPlan into external/ResPlan/, place
+ResPlan.pkl in data/raw/, then run the pipeline below in order.
 
 ## Pipeline
-    python src/convert_to_json.py --limit 500        # Day 1-5
-    python src/build_text_descriptions.py             # Week 2
-    python src/build_embeddings.py                    # Week 2
-    python src/retrieval.py --query "..."              # Week 3
-    python src/generate.py --query "..."                # Week 4-5
-    python src/render.py --plan output.json              # Week 5-6
+    python src/convert_to_json.py --limit 500
+    python src/build_text_descriptions.py
+    python src/build_embeddings.py
+    python src/retrieval.py --query "your constraints here"
+    python src/generate.py --query "your constraints here" --out outputs/generated.json
+    python src/render.py --plan outputs/generated.json --out outputs/schematics/plan.png
+
+## Status
+Full pipeline complete and tested end-to-end (data prep → retrieval →
+LLM generation → validation → rendering). See report for architecture
+details, results, and known limitations.
