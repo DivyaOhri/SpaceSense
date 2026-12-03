@@ -10,7 +10,6 @@ data/processed/layouts_json/
 data/processed/layouts_text/
 .env
 
-.env
 
-data/processed/layouts_json/
-data/processed/layouts_text/
+*.bak
+outputs/eval/

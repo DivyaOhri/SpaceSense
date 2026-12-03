@@ -18,8 +18,10 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
+import openai
 from dotenv import load_dotenv
 from openai import OpenAI
 
@@ -32,6 +34,7 @@ from validate import normalize_layout, prune_adjacency, validate_layout
 MAX_RETRIES = 3
 DEFAULT_MODEL = "openai/gpt-oss-120b"
 DEFAULT_TEMPERATURE = 0.2
+DEFAULT_REASONING = "low"  # gpt-oss only: low | medium | high (less reasoning = fewer tokens)
 MAX_ERRORS_SHOWN = 8
 
 PROMPT_TEMPLATE = """You are a floor plan designer. Given the constraints and
@@ -64,6 +67,50 @@ class GenerationFailed(RuntimeError):
         self.attempts = attempts
 
 
+class DailyLimitReached(RuntimeError):
+    """Groq daily token quota exhausted; waiting a few seconds will not help."""
+
+
+def _retry_after(msg: str):
+    m = re.search(r"try again in\s*(?:(\d+)h)?\s*(?:(\d+)m(?!s))?\s*(?:([\d.]+)s)?\s*(?:([\d.]+)ms)?", msg)
+    if not m or not any(m.groups()):
+        return None
+    h, mi, s, ms = m.groups()
+    return int(h or 0) * 3600 + int(mi or 0) * 60 + float(s or 0) + float(ms or 0) / 1000
+
+
+def _chat(client, **kwargs):
+    """chat.completions.create with automatic wait-and-retry on per-minute rate limits."""
+    for _ in range(6):
+        try:
+            return client.chat.completions.create(**kwargs)
+        except openai.RateLimitError as e:
+            msg = str(e)
+            low = msg.lower()
+            if "per day" in low or "(tpd)" in low:
+                raise DailyLimitReached(msg)
+            wait = _retry_after(msg)
+            if wait is not None and wait > 180:
+                raise DailyLimitReached(msg)
+            wait = min((wait or 10) + 1, 180)
+            print(f"  Rate limited; waiting {wait:.0f}s ...", flush=True)
+            time.sleep(wait)
+    return client.chat.completions.create(**kwargs)
+
+
+def _create(client, model, messages, temperature, reasoning):
+    kwargs = dict(model=model, max_tokens=4000, temperature=temperature, messages=messages)
+    if reasoning and "gpt-oss" in model:
+        kwargs["extra_body"] = {"reasoning_effort": reasoning}
+    try:
+        return _chat(client, **kwargs)
+    except openai.BadRequestError:
+        if "extra_body" in kwargs:  # model/API rejected reasoning_effort: retry without it
+            kwargs.pop("extra_body")
+            return _chat(client, **kwargs)
+        raise
+
+
 def get_client() -> OpenAI:
     key = os.environ.get("GROQ_API_KEY")
     if not key:
@@ -94,7 +141,8 @@ def _short(errors: list) -> list:
 
 
 def generate_with_stats(query: str, k: int = 3, model: str = DEFAULT_MODEL,
-                        temperature: float = DEFAULT_TEMPERATURE, semantic: bool = True) -> dict:
+                        temperature: float = DEFAULT_TEMPERATURE, semantic: bool = True,
+                        reasoning: str = DEFAULT_REASONING) -> dict:
     """Return {"layout", "attempts", "issues"}; issues = unmet query constraints (may be empty)."""
     client = get_client()
     references = retrieve(query, k) if k > 0 else []
@@ -104,12 +152,9 @@ def generate_with_stats(query: str, k: int = 3, model: str = DEFAULT_MODEL,
 
     for attempt in range(1, MAX_RETRIES + 1):
         print(f"Attempt {attempt}/{MAX_RETRIES} ...", flush=True)
-        response = client.chat.completions.create(
-            model=model,
-            max_tokens=4000,  # reasoning tokens count toward this limit
-            temperature=temperature,
-            messages=messages,
-        )
+        response = _create(client, model, messages, temperature, reasoning)
+        if response.choices[0].finish_reason == "length":
+            print("  Output hit max_tokens and was cut off.")
         raw_text = response.choices[0].message.content or ""
         if raw_text.strip():
             messages.append({"role": "assistant", "content": raw_text})
@@ -119,7 +164,7 @@ def generate_with_stats(query: str, k: int = 3, model: str = DEFAULT_MODEL,
         except ValueError as e:
             print(f"  Invalid JSON: {e}")
             messages.append({"role": "user", "content":
-                f"Your last response was not valid JSON ({e}). Respond with ONLY the corrected JSON object."})
+                f"Your last response was not valid JSON ({e}). Respond with ONLY the corrected JSON object, compact, with no extra whitespace."})
             continue
 
         normalize_layout(layout)
@@ -158,8 +203,9 @@ def generate_with_stats(query: str, k: int = 3, model: str = DEFAULT_MODEL,
 
 
 def generate_layout(query: str, k: int = 3, model: str = DEFAULT_MODEL,
-                    temperature: float = DEFAULT_TEMPERATURE, semantic: bool = True):
-    return generate_with_stats(query, k, model, temperature, semantic)["layout"]
+                    temperature: float = DEFAULT_TEMPERATURE, semantic: bool = True,
+                    reasoning: str = DEFAULT_REASONING):
+    return generate_with_stats(query, k, model, temperature, semantic, reasoning)["layout"]
 
 
 def main():
@@ -169,10 +215,13 @@ def main():
     parser.add_argument("--k", type=int, default=3, help="reference layouts (0 = none)")
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--temperature", type=float, default=DEFAULT_TEMPERATURE)
+    parser.add_argument("--reasoning", default=DEFAULT_REASONING, choices=["low", "medium", "high"],
+                        help="reasoning effort for gpt-oss models")
     parser.add_argument("--no-semantic", action="store_true", help="skip query-aware constraint checks")
     args = parser.parse_args()
 
-    result = generate_with_stats(args.query, args.k, args.model, args.temperature, not args.no_semantic)
+    result = generate_with_stats(args.query, args.k, args.model, args.temperature,
+                                 not args.no_semantic, args.reasoning)
     print(json.dumps(result["layout"], indent=2))
     if result["issues"]:
         print(f"\nWARNING - unmet constraints: {result['issues']}")
