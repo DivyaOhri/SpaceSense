@@ -8,4 +8,6 @@ chromadb>=0.4.0
 anthropic>=0.25.0
 streamlit
 plotly
+python-dotenvstreamlit
+plotly
 python-dotenv
