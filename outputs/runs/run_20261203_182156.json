@@ -1,0 +1,70 @@
+{
+  "plan_id": "studio_001",
+  "rooms": [
+    {
+      "id": 0,
+      "type": "living",
+      "bbox": [
+        0,
+        0,
+        120,
+        120
+      ],
+      "area": 14400
+    },
+    {
+      "id": 1,
+      "type": "bedroom",
+      "bbox": [
+        120,
+        0,
+        80,
+        80
+      ],
+      "area": 6400
+    },
+    {
+      "id": 2,
+      "type": "bathroom",
+      "bbox": [
+        120,
+        80,
+        40,
+        40
+      ],
+      "area": 1600
+    },
+    {
+      "id": 3,
+      "type": "front_door",
+      "bbox": [
+        0,
+        120,
+        10,
+        5
+      ],
+      "area": 50
+    }
+  ],
+  "adjacency": [
+    [
+      0,
+      1,
+      "via_door"
+    ],
+    [
+      0,
+      3,
+      "direct"
+    ],
+    [
+      1,
+      2,
+      "via_door"
+    ]
+  ],
+  "plot_bounds": {
+    "width": 200,
+    "height": 150
+  }
+}

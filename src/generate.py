@@ -32,7 +32,7 @@ from retrieval import retrieve
 from validate import normalize_layout, prune_adjacency, validate_layout
 
 MAX_RETRIES = 3
-DEFAULT_MODEL = "openai/gpt-oss-120b"
+DEFAULT_MODEL = os.environ.get("SPACESENSE_MODEL", "openai/gpt-oss-20b")
 DEFAULT_TEMPERATURE = 0.2
 DEFAULT_REASONING = "low"  # gpt-oss only: low | medium | high (less reasoning = fewer tokens)
 MAX_ERRORS_SHOWN = 8
